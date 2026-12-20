@@ -1,0 +1,94 @@
+CÓDIGO MILLÓN
+Guía para el docente de Programación
+
+PRUEBA RÁPIDA
+
+Descomprime el ZIP y abre index.html en un navegador actualizado. Conserva las carpetas junto a index.html. No necesitas instalar programas, abrir una cuenta de IA ni conseguir claves de API. Si tu navegador restringe el almacenamiento al abrir archivos locales, usa la página publicada en GitHub Pages.
+
+El modo inicial guarda los intentos en el navegador de cada equipo. Para ver los ingresos de toda la clase en una sola hoja, completa la conexión de Google Sheets antes de compartir el enlace con tus estudiantes. Las partidas locales anteriores no se envían al activar Sheets.
+
+PUBLICAR EN GITHUB PAGES
+
+Crea un repositorio vacío en GitHub o usa uno que tengas destinado a esta actividad. Si usas GitHub Free con un repositorio personal, elige un repositorio público para Pages. Mantén los datos de estudiantes fuera del repositorio.
+
+En Add file > Upload files arrastra el contenido descomprimido. index.html y config.js deben verse en la raíz del repositorio, junto a las carpetas assets, css y js. Sube los archivos extraídos, conservando sus nombres, mayúsculas y carpetas. El ZIP por sí solo no publica el juego. La carpeta docente y esta guía pueden mantenerse fuera de GitHub. La plantilla Registro.gs del ZIP no contiene datos reales.
+
+Guarda con Commit changes. En Settings > Pages, selecciona Deploy from a branch. Elige la rama donde subiste los archivos, normalmente main, y la carpeta / (root). Haz clic en Save. Si esa fuente ya está seleccionada, basta con subir los archivos. Espera a que Pages muestre el enlace. Abre Visit site y prueba el resultado.
+
+CONECTAR GOOGLE SHEETS UNA SOLA VEZ
+
+Abre una hoja de cálculo nueva y privada en Google Sheets. Si quieres ver la hora de Ecuador continental, comprueba la zona horaria de la hoja en Archivo > Configuración.
+
+En la hoja, abre Extensiones > Apps Script. Abre docente/Registro.gs del ZIP con un editor de texto. Reemplaza el contenido inicial de Código.gs en el editor de Google por el contenido completo de Registro.gs y guarda el proyecto.
+
+Elige prepararRegistro en el selector de funciones, pulsa Ejecutar y autoriza con la cuenta propietaria. Comprueba que apareció la pestaña Intentos. Este paso vincula la hoja al script sin copiar su identificador al sitio web. No ejecutes doPost a mano, ya que necesita una solicitud enviada por el juego.
+
+En Apps Script, abre Implementar > Nueva implementación. Elige Aplicación web. Selecciona ejecutar como tu cuenta y acceso para Cualquier persona, incluidos los visitantes sin iniciar sesión. Implementa y copia la URL de la aplicación web que termina en /exec. Evita la dirección del editor, la de la hoja y las versiones /dev.
+
+La URL de la aplicación será pública y permitirá recibir envíos. Mantén la hoja de cálculo privada y no des permisos de edición al alumnado. Si tu cuenta institucional impide el acceso sin inicio de sesión, consulta a la administración de tu institución o usa el modo local y los comprobantes. Una implementación que exija iniciar sesión no es compatible con esta conexión.
+
+Abre config.js en la raíz del proyecto, en tu equipo antes de subirlo o con el lápiz de edición de GitHub. La única línea que debes cambiar es la de urlRegistro. Sustituye las comillas vacías por la URL real, manteniendo las comillas y la coma. El resultado tendrá esta forma.
+
+  urlRegistro: "https://script.google.com/macros/s/TU_IDENTIFICADOR/exec",
+
+Guarda el cambio y espera la actualización de Pages. En el pie del juego debe aparecer Google Sheets. Ese indicador identifica el modo elegido. La prueba efectiva es que aparezca la primera fila al iniciar una partida.
+
+Si modificas el script de Google después de publicarlo, usa Implementar > Gestionar implementaciones > Editar > Nueva versión e implementa de nuevo. Si cambias de URL, actualiza config.js. Evita cambiar el enlace o el nombre de la actividad durante una sesión con registros pendientes.
+
+PRUEBA ANTES DE LA CLASE
+
+Desde otro navegador, abre la página de GitHub Pages e inicia una partida con el nombre Prueba Aula. En Intentos debe aparecer una sola fila en estado EN CURSO. El registro comienza al pulsar Iniciar partida. No identifica visitas anónimas ni accesos externos a ChatGPT, Gemini o Google AI Studio.
+
+Contesta una pregunta, pasa a la segunda y cambia de pestaña. Al volver debe aparecer Partida bloqueada. Busca en la columna A los primeros ocho caracteres del intento que muestra el estudiante. Comprueba que la columna I diga BLOQUEADO. Puede tardar unos segundos.
+
+En la columna S, Permiso docente, selecciona REANUDAR. Indica al estudiante que pulse Comprobar permiso en la pantalla del juego. Volverá a la misma pregunta y se mantendrán los comodines utilizados. El permiso se consume al sincronizar el nuevo estado. Cada bloqueo requiere una nueva decisión.
+
+Si seleccionas CERRAR y el estudiante comprueba el permiso, se conserva el registro con el estado CERRADO y sin nota final. Si no hay permiso, el intento sigue bloqueado. En modo local no se puede reanudar un intento bloqueado. El botón Cerrar intento conserva el bloqueo en el historial local y permite empezar otra partida independiente.
+
+Completa las diez preguntas y consulta la nota y el premio en la misma fila. Descarga el comprobante de prueba. En un equipo compartido, pulsa Volver al inicio al terminar para cerrar la pantalla de resultados antes del siguiente participante.
+
+CÓMO INTERPRETAR EL REGISTRO
+
+Cada intento tiene un identificador distinto. El juego envía una actualización al inicio, al bloquearse, al recibir una decisión del docente y al finalizar. Las respuestas intermedias se guardan en el navegador hasta la próxima actualización. La hoja no se actualiza con cada clic.
+
+A–E       Identificador, nombre o código, curso, paralelo y actividad.
+F–H       Inicio según el equipo, primera recepción y última recepción en Google.
+I–M       Estado, preguntas respondidas, aciertos, nota final sobre 10 y premio.
+N–P       Comodines usados, número de bloqueos y hora del último bloqueo.
+Q         Detalle por pregunta. P3.2 representa el tercer tema y su segundo caso en js/preguntas.js. El número entre paréntesis en un error identifica la opción en el archivo original, antes de mezclar.
+R         Revisión que evita sobrescribir datos con envíos anteriores.
+S         Permiso docente. Modifica esta columna solo si el estado es BLOQUEADO.
+
+Durante la actividad conserva los encabezados y el orden de las columnas. La hoja puede contener distintas partidas de la misma persona. Define antes de la clase qué intento vas a considerar.
+
+Si ves Registro pendiente, pulsa el indicador y Reintentar envío cuando se restablezca internet. El juego requiere una confirmación de la hoja para retirar el envío de la cola. Si se cierra la página antes de la confirmación, vuelve a abrir la misma dirección en el mismo perfil de navegador. No borres sus datos mientras haya entregas pendientes. Descarga el comprobante como respaldo. Si el fallo persiste, revisa que el enlace /exec funcione sin iniciar sesión, que la hoja contenga Intentos y que prepararRegistro se haya ejecutado.
+
+REGLAS Y ALCANCE
+
+Se elige una pregunta por cada uno de los diez temas. El banco tiene 40 casos. Cada respuesta correcta suma un punto a la nota. Un error permite seguir jugando. El premio es simbólico y llega a 1.000.000 de puntos con diez aciertos. Los tres comodines son 50/50, Pista y Cambio. Cada uno se usa una sola vez y no descuenta nota.
+
+La protección empieza al iniciar la partida y termina al confirmar la décima respuesta. Se activa si el navegador informa que la página quedó oculta o se abandonó. Minimizar, recargar, apagar la pantalla o cambiar de aplicación también pueden activarla. Una interrupción no demuestra que el estudiante haya hecho trampa. Cambiar el foco sin ocultar la página puede pasar inadvertido.
+
+El juego funciona en una página estática. La identidad es declarada, el código es visible y el bloqueo se aplica a ese intento en ese navegador. No impide usar otro dispositivo, abrir otro perfil, borrar el almacenamiento ni modificar el programa. La aplicación web de registro acepta envíos públicos y puede recibir datos inventados. Usa los resultados como apoyo formativo y revisa cualquier incidencia con el estudiante.
+
+Para minimizar los datos personales, puedes asignar códigos de aula en el campo Nombre y apellido. No solicites cédulas, correos, contraseñas ni claves de IA. En modo local el historial conserva hasta 100 registros por actividad y se depura al abrir o registrar partidas, eliminando los que superan siete días. El intento que está en pantalla se conserva aparte hasta cerrarlo. En modo conectado los envíos sin confirmar permanecen en el navegador para reintentarlos. Los datos en Google Sheets quedan bajo el control de la cuenta docente. Al terminar, conserva solo lo necesario y desactiva la implementación si ya no vas a recibir registros.
+
+REFERENCIAS TÉCNICAS
+
+GitHub Pages
+https://docs.github.com/es/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+
+Aplicaciones web de Apps Script
+https://developers.google.com/apps-script/guides/web?hl=es
+
+Visibilidad de la página
+https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event
+
+Google AI Studio
+https://ai.google.dev/gemini-api/docs/aistudio-build-mode
+https://ai.google.dev/gemini-api/docs/ai-studio-quickstart
+
+Canvas de Gemini
+https://support.google.com/gemini/answer/16047321?hl=es
+
+La tipografía DM Sans se distribuye con su licencia en assets/licencia-dm-sans.txt. Los gráficos vectoriales y los sonidos del juego se incluyen en el proyecto. No depende de bibliotecas, fuentes ni servicios de IA externos.
